@@ -1,0 +1,26 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-4">
+    <h1 class="display-5">Book Manager</h1>
+    <p class="lead">A Razor Pages web application to manage book records in a SQL Server database using ADO.NET.</p>
+    <a asp-page="/Books/Index" class="btn btn-primary btn-lg mt-2">Open Book Records</a>
+</div>
+
+<div class="row mt-5 text-center">
+    <div class="col-md-4">
+        <h4>Add Books</h4>
+        <p>Insert new books with title, author, publisher, category and published year.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>Search Records</h4>
+        <p>Find any book quickly by its title or the name of its author.</p>
+    </div>
+    <div class="col-md-4">
+        <h4>Update &amp; Remove</h4>
+        <p>Edit the details of a book or delete a record that is no longer needed.</p>
+    </div>
+</div>
