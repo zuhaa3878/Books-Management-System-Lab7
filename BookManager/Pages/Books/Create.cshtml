@@ -1,0 +1,56 @@
+@page
+@model BookManager.Pages.Books.CreateModel
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h2>Add New Book</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Title" class="form-label"></label>
+                <input asp-for="NewBook.Title" class="form-control" />
+                <span asp-validation-for="NewBook.Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Author" class="form-label"></label>
+                <input asp-for="NewBook.Author" class="form-control" />
+                <span asp-validation-for="NewBook.Author" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Publisher" class="form-label"></label>
+                <input asp-for="NewBook.Publisher" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Category" class="form-label"></label>
+                <input asp-for="NewBook.Category" class="form-control" placeholder="e.g. Programming, Novel, Science" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Description" class="form-label"></label>
+                <textarea asp-for="NewBook.Description" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Pages" class="form-label">Pages</label>
+                <input asp-for="NewBook.Pages" class="form-control" />
+                <span asp-validation-for="NewBook.Pages" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NewBook.Status" class="form-label"></label>
+                <select asp-for="NewBook.Status" class="form-select">
+                    <option>Available</option>
+                    <option>Issued</option>
+                    <option>Reserved</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Book</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

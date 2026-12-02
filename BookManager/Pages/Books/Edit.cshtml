@@ -1,0 +1,57 @@
+@page "{id:int}"
+@model BookManager.Pages.Books.EditModel
+@{
+    ViewData["Title"] = "Edit Book";
+}
+
+<h2>Edit Book</h2>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <input type="hidden" asp-for="BookToEdit.Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Title" class="form-label"></label>
+                <input asp-for="BookToEdit.Title" class="form-control" />
+                <span asp-validation-for="BookToEdit.Title" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Author" class="form-label"></label>
+                <input asp-for="BookToEdit.Author" class="form-control" />
+                <span asp-validation-for="BookToEdit.Author" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Publisher" class="form-label"></label>
+                <input asp-for="BookToEdit.Publisher" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Category" class="form-label"></label>
+                <input asp-for="BookToEdit.Category" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Description" class="form-label"></label>
+                <textarea asp-for="BookToEdit.Description" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Pages" class="form-label">Pages</label>
+                <input asp-for="BookToEdit.Pages" class="form-control" />
+                <span asp-validation-for="BookToEdit.Pages" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="BookToEdit.Status" class="form-label"></label>
+                <select asp-for="BookToEdit.Status" class="form-select">
+                    <option>Available</option>
+                    <option>Issued</option>
+                    <option>Reserved</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Update Book</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
